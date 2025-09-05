@@ -117,11 +117,11 @@ public class HttpRequest implements Request {
      * @param value The value for respective query parameter
      */
     public void addQueryParameter(String key, Object value) {
-        if (key == null || key.isEmpty() || value == null) {
+        if (key == null || key.isBlank() || value == null) {
             return;
         }
         if (queryParameters == null) {
-            queryParameters = new HashMap<String, Object>();
+            queryParameters = new HashMap<>();
         }
         queryParameters.put(key, value);
     }

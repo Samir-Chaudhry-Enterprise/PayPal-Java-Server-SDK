@@ -37,7 +37,7 @@ public enum Server {
      */
     @JsonCreator
     public static Server constructFromString(String toConvert) throws IOException {
-        Server enumValue = fromString(toConvert);
+        var enumValue = fromString(toConvert);
         if (enumValue == null) {
             throw new IOException("Unable to create enum instance with value: " + toConvert);
         }
@@ -79,10 +79,10 @@ public enum Server {
         if (toConvert == null) {
             return null;
         }
-        List<String> convertedValues = new ArrayList<>();
+        var convertedValues = new ArrayList<String>();
         for (Server enumValue : toConvert) {
             convertedValues.add(enumValue.value);
         }
         return convertedValues;
     }
-} 
+}    

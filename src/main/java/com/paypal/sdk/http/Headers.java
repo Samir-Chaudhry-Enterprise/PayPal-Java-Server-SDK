@@ -32,7 +32,7 @@ public class Headers implements HttpHeaders {
      */
     public Headers(Map<String, List<String>> headers) {
         this.headers = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
-        for (Map.Entry<String, List<String>> kv : headers.entrySet()) {
+        for (var kv : headers.entrySet()) {
             add(kv.getKey(), kv.getValue());
         }
     }
@@ -93,8 +93,8 @@ public class Headers implements HttpHeaders {
      * @return A Map of header names and values.
      */
     public Map<String, String> asSimpleMap() {
-        Map<String, String> copy = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
-        for (Map.Entry<String, List<String>> kv : this.headers.entrySet()) {
+        var copy = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
+        for (var kv : this.headers.entrySet()) {
             if (kv.getValue() != null) {
                 copy.put(kv.getKey(), kv.getValue().get(0));
             }
@@ -117,8 +117,8 @@ public class Headers implements HttpHeaders {
      * @return A Map of header names and values.
      */
     private Map<String, List<String>> cloneHeaderMap(Map<String, List<String>> headerMap) {
-        Map<String, List<String>> copy = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
-        for (Map.Entry<String, List<String>> kv : headerMap.entrySet()) {
+        var copy = new TreeMap<String, List<String>>(String.CASE_INSENSITIVE_ORDER);
+        for (var kv : headerMap.entrySet()) {
             if (kv.getValue() != null) {
                 copy.put(kv.getKey(), kv.getValue());
             }
@@ -140,7 +140,7 @@ public class Headers implements HttpHeaders {
         if (this.headers.containsKey(headerName)) {
             this.headers.get(headerName).add(value);
         } else {
-            List<String> values = new ArrayList<String>();
+            var values = new ArrayList<String>();
             values.add(value);
             this.headers.put(headerName, values);
         }
@@ -164,7 +164,7 @@ public class Headers implements HttpHeaders {
                 }
             }
         } else {
-            List<String> copyOfValues = new ArrayList<String>();
+            var copyOfValues = new ArrayList<String>();
             for (String value : values) {
                 if (value != null) {
                     copyOfValues.add(value);
@@ -194,7 +194,7 @@ public class Headers implements HttpHeaders {
      * @param headers A Map containing header names and values as Entry pairs.
      */
     public void addAllFromMap(Map<String, String> headers) {
-        for (Map.Entry<String, String> kv : headers.entrySet()) {
+        for (var kv : headers.entrySet()) {
             this.add(kv.getKey(), kv.getValue());
         }
     }
@@ -204,7 +204,7 @@ public class Headers implements HttpHeaders {
      * @param headers A Map containing header names and values as Entry pairs.
      */
     public void addAllFromMultiMap(Map<String, List<String>> headers) {
-        for (Map.Entry<String, List<String>> kv : headers.entrySet()) {
+        for (var kv : headers.entrySet()) {
             this.add(kv.getKey(), kv.getValue());
         }
     }
@@ -214,7 +214,7 @@ public class Headers implements HttpHeaders {
      * @param headers The object whose values are to be added to this object.
      */
     public void addAll(HttpHeaders headers) {
-        for (Map.Entry<String, List<String>> kv : headers.asMultimap().entrySet()) {
+        for (var kv : headers.asMultimap().entrySet()) {
             this.add(kv.getKey(), kv.getValue());
         }
     }
