@@ -20,7 +20,7 @@ import java.util.Map;
  */
 public abstract class BaseController {
     protected static final Map<String, ErrorCase<ApiException>> GLOBAL_ERROR_CASES =
-            new HashMap<String, ErrorCase<ApiException>>();
+            new HashMap<>();
     private GlobalConfiguration globalConfig;
     static {
         GLOBAL_ERROR_CASES.put(ErrorCase.DEFAULT, ErrorCase.setReason("HTTP Response Not OK",

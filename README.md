@@ -3,6 +3,10 @@
 
 ## Introduction
 
+### System Requirements
+
+- **Java 11 or higher** - This SDK requires Java 11 as the minimum version
+
 ### Important Notes
 
 - **Available Features:** This SDK currently contains only 3 of PayPal's API endpoints. Additional endpoints and functionality will be added in the future.

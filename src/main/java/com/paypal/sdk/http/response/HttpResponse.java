@@ -86,7 +86,7 @@ public class HttpResponse implements Response {
                 return null;
             }
             rawBody.mark(0);
-            String result = new BufferedReader(new InputStreamReader(rawBody)).lines()
+            var result = new BufferedReader(new InputStreamReader(rawBody)).lines()
                     .collect(Collectors.joining("\n"));
             rawBody.reset();
             return result;

@@ -80,7 +80,7 @@ public final class PaypalServerSdkClient implements Configuration {
     /**
      * Map of authentication Managers.
      */
-    private Map<String, Authentication> authentications = new HashMap<String, Authentication>();
+    private Map<String, Authentication> authentications = new HashMap<>();
 
     /**
      * Callback to be called before and after the HTTP call for an endpoint is made.
@@ -223,8 +223,8 @@ public final class PaypalServerSdkClient implements Configuration {
      * @return Processed base URI
      */
     public String getBaseUri(Server server) {
-        Map<String, SimpleEntry<Object, Boolean>> parameters = new HashMap<>();
-        StringBuilder baseUrl = new StringBuilder(environmentMapper(environment, server));
+        var parameters = new HashMap<String, SimpleEntry<Object, Boolean>>();
+        var baseUrl = new StringBuilder(environmentMapper(environment, server));
         ApiHelper.appendUrlWithTemplateParameters(baseUrl, parameters);
         return baseUrl.toString();
     }
@@ -427,8 +427,8 @@ public final class PaypalServerSdkClient implements Configuration {
          * @return PaypalServerSdkClient
          */
         public PaypalServerSdkClient build() {
-            HttpClientConfiguration httpClientConfig = httpClientConfigBuilder.build();
-            ReadonlyLoggingConfiguration loggingConfig = loggingConfigBuilder != null ? loggingConfigBuilder.build() 
+            var httpClientConfig = httpClientConfigBuilder.build();
+            var loggingConfig = loggingConfigBuilder != null ? loggingConfigBuilder.build() 
                     : new ApiLoggingConfiguration.Builder().build();
             httpClient = new OkClient(httpClientConfig.getConfiguration(), compatibilityFactory);
 

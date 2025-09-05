@@ -47,7 +47,7 @@ public enum Environment {
      */
     @JsonCreator
     public static Environment constructFromString(String toConvert) throws IOException {
-        Environment enumValue = fromString(toConvert);
+        var enumValue = fromString(toConvert);
         if (enumValue == null) {
             throw new IOException("Unable to create enum instance with value: " + toConvert);
         }
@@ -89,10 +89,10 @@ public enum Environment {
         if (toConvert == null) {
             return null;
         }
-        List<String> convertedValues = new ArrayList<>();
+        var convertedValues = new ArrayList<String>();
         for (Environment enumValue : toConvert) {
             convertedValues.add(enumValue.value);
         }
         return convertedValues;
     }
-} 
+}    
